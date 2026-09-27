@@ -25,3 +25,53 @@ Final Tips:
 Keep It Concise: While it's important to convey your points clearly, try to be succinct to maintain engagement.
 Be Respectful and Constructive: Ensure your language is positive and solutions-oriented, avoiding any blame or negativity.
 Prepare for Follow-Up: Be ready to discuss your proposal further if it's brought up during the retrospective, perhaps by having some data or examples to support your points.
+
+
+
+
+1. Treat this as the final exhaustive review pass.
+2. Inspect the whole current diff against:
+   - spec
+   - project guidance
+   - tests
+   - security/data/architecture concerns
+3. Raise all material findings now.
+4. Consolidate related issues into root-cause findings.
+5. Do not defer detectable issues to later reviews.
+
+After this pass, subsequent reviews are limited to:
+- verifying these findings were fixed;
+- regressions introduced by the fixes;
+- genuinely newly exposed issues.
+
+Anything that was already visible in this candidate but raised later
+must be marked MISSED_IN_PRIMARY_REVIEW rather than treated as a normal new finding.
+
+
+
+
+
+
+
+
+You are performing the final remediation pass for the current story.
+Use the attached/following final review findings as the authoritative remediation scope.
+Your job is to:
+1. Resolve every BLOCKER and MAJOR finding that is causally related to this story.
+2. Address findings as a complete batch — do not stop after fixing the first few.
+3. Preserve all behaviour that is already correct.
+4. Make the smallest changes necessary to satisfy the findings.
+5. Do not perform unrelated refactoring, cleanup, redesign, or fix pre-existing unrelated issues.
+6. Do not introduce new requirements beyond the spec and review findings.
+7. If a finding represents a genuine SPEC_GAP, ambiguity, or conflicts with the current specification, do not guess. Mark it SPEC_BLOCKED and explain why.
+8. If a finding is PRE_EXISTING_UNRELATED, do not fix it as part of this story.
+9. After remediation, run all relevant tests, lint/type checks and existing deterministic checks.
+10. Review the resulting Git diff yourself for accidental or out-of-scope changes.
+For every review finding, produce a resolution record containing:
+- finding ID
+- status: FIXED | NOT_APPLICABLE | SPEC_BLOCKED
+- files changed
+- concise explanation of the resolution
+- verification/test evidence
+Do not perform another general code review.
+Your objective is to bring this candidate to a state suitable for remediation verification by the independent reviewer.
